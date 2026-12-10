@@ -91,3 +91,7 @@ public/images/sample/         Placeholder images
 - The person, employers (Microsoft's sample names Northwind Labs, Contoso and Fabrikam), projects, numbers and images are all fictional placeholders. Replace them before you publish.
 - The placeholder images are generated, and each is marked "Placeholder".
 - Built with [Next.js](https://nextjs.org), [GSAP](https://gsap.com), [Lenis](https://lenis.darkroom.engineering) and [Tailwind CSS](https://tailwindcss.com).
+
+## License
+
+[MIT](LICENSE). Use it, change it and ship your own portfolio with it. A credit is appreciated but not required.
