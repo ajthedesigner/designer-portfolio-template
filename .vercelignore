@@ -1,0 +1,22 @@
+# Keep local source material, credentials and generated files out of uploads.
+.git/
+.vercel/
+.aws/
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+references/
+artifacts/
+.env*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+*.tsbuildinfo
+*.log
+.DS_Store

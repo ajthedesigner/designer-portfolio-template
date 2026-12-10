@@ -1,0 +1,14 @@
+{
+  "portrait": { "src": "/images/sample/portrait.webp", "width": 1219, "height": 941 },
+  "cover": { "src": "/images/sample/cover.webp", "width": 1672, "height": 941 },
+  "dashboard": { "src": "/images/sample/dashboard.webp", "width": 1600, "height": 1000 },
+  "table": { "src": "/images/sample/table.webp", "width": 1600, "height": 1000 },
+  "detail": { "src": "/images/sample/detail.webp", "width": 1600, "height": 1000 },
+  "graph": { "src": "/images/sample/graph.webp", "width": 1640, "height": 1032 },
+  "journey": { "src": "/images/sample/journey.webp", "width": 1640, "height": 1032 },
+  "document": { "src": "/images/sample/document.webp", "width": 1000, "height": 1300 },
+  "phone-1": { "src": "/images/sample/phone-1.webp", "width": 780, "height": 1688 },
+  "phone-2": { "src": "/images/sample/phone-2.webp", "width": 780, "height": 1688 },
+  "phone-3": { "src": "/images/sample/phone-3.webp", "width": 780, "height": 1688 },
+  "phone-4": { "src": "/images/sample/phone-4.webp", "width": 780, "height": 1688 }
+}

@@ -1,0 +1,916 @@
+/* Shared design system: tokens, type, buttons, header and footer used on every page. */
+
+/* Palettes. The active one is set on <html data-palette> in app/layout.tsx. */
+:root, [data-palette="classic"] {
+  --forest: #1d1b18;
+  --forest-rgb: 29 27 24;
+  --deep: #12110f;
+  --abyss: #0b0a09;
+  --ink: #221f1c;
+  --ink-rgb: 34 31 28;
+  --moss: #46423c;
+  --moss-rgb: 70 66 60;
+  --neon: #c8d5c1;
+  --neon-rgb: 200 213 193;
+  --neon-hover: #b5c5ad;
+  --on-neon: #221f1c;
+  --leaf: #526455;
+  --leaf-rgb: 82 100 85;
+  --leaf-text: #526455;
+  --mint: #e4ebe1;
+  --mint-strong: #d3ddce;
+  --body: #3b3834;
+  --muted: #75706a;
+  --sage: #b0aaa2;
+  --rule: #e2dfda;
+  --fog: #dcd8d2;
+  --paper: #f5f5f5;
+  --glow-rgb: 214 208 198;
+  --glow-mid: #8a857c;
+  /* Roles: page and card grounds, text on dark grounds and on ink, the darkest stop of dark gradients. */
+  --page: #fff;
+  --card: #fff;
+  --card-rgb: var(--forest-rgb);
+  --on-dark: #fff;
+  --on-ink: #fff;
+  --ink-hover: var(--moss);
+  --night: var(--ink);
+  --night-rgb: var(--ink-rgb);
+  /* Foreground tint for hairlines, washes and quiet text on the section grounds, and the frosted panel colour. */
+  --fg-rgb: 255 255 255;
+  --glass: rgb(0 0 0 / .42);
+  /* Strength of flat washes, the About panel fill, and a multiplier for drop shadows. */
+  --wash-a: .12;
+  --panel: linear-gradient(45deg, rgb(0 0 0 / .16), rgb(0 0 0 / .08));
+  --shadow-k: 1;
+  /* The three lights behind the Point of view glass tiles. */
+  --art-1: rgb(var(--neon-rgb) / .9);
+  --art-2: rgb(var(--neon-rgb) / .7);
+  --art-3: rgb(var(--glow-rgb));
+  --art-shadow-rgb: 0 0 0;
+  /* Liquid glass (see the Liquid glass block below): rim highlight, the rim's quiet middle, top shine, inner glow. */
+  --glass-rim: rgb(255 255 255 / .38);
+  --glass-edge: rgb(255 255 255 / .06);
+  --glass-shine: rgb(255 255 255 / .22);
+  --glass-glow: rgb(255 255 255 / .04);
+  --glass-under: rgb(255 255 255 / .12);
+  --glass-outline: rgb(255 255 255 / .05);
+}
+[data-palette="forest"] {
+  --forest: #14201a;
+  --forest-rgb: 20 32 26;
+  --deep: #0b130e;
+  --abyss: #050806;
+  --ink: #1f3326;
+  --ink-rgb: 31 51 38;
+  --moss: #3c5444;
+  --moss-rgb: 60 84 68;
+  --neon: #e8dcc0;
+  --neon-rgb: 232 220 192;
+  --neon-hover: #dccda9;
+  --on-neon: #1f3326;
+  --leaf: #6f8f63;
+  --leaf-rgb: 111 143 99;
+  --leaf-text: #4a6b4f;
+  --mint: #eef0e4;
+  --mint-strong: #e0e5d2;
+  --body: #2f342c;
+  --muted: #6b7064;
+  --sage: #b4b9a6;
+  --rule: #dfe2d5;
+  --fog: #dde0d6;
+  --paper: #f4f3ec;
+  --glow-rgb: 205 212 190;
+  --glow-mid: var(--glow-mid);
+}
+[data-palette="midnight"] {
+  --forest: #16181d;
+  --forest-rgb: 22 24 29;
+  --deep: #0f1014;
+  --abyss: #08090b;
+  --ink: #22252d;
+  --ink-rgb: 34 37 45;
+  --moss: #3a3f4b;
+  --moss-rgb: 58 63 75;
+  --neon: #eaa985;
+  --neon-rgb: 234 169 133;
+  --neon-hover: #e29871;
+  --on-neon: #22252d;
+  --leaf: #c4704a;
+  --leaf-rgb: 196 112 74;
+  --leaf-text: #a1532f;
+  --mint: #f7ebe3;
+  --mint-strong: #f0d9cb;
+  --body: #33353b;
+  --muted: #6d6f76;
+  --sage: #a9acb4;
+  --rule: #e4e2df;
+  --fog: #dadce1;
+  --paper: #f5f3f0;
+  --glow-rgb: 200 196 205;
+  --glow-mid: #7d7a86;
+}
+
+/* Dark editorial palettes: one near-black ground everywhere, bone type, a single loud accent. */
+[data-palette="ember"], [data-palette="vapor"] {
+  color-scheme: dark;
+  --page: #0a0a0b;
+  --card: #141416;
+  --card-rgb: 20 20 22;
+  --paper: #111113;
+  --forest: #0a0a0b;
+  --forest-rgb: 10 10 11;
+  --deep: #08080a;
+  --abyss: #050506;
+  --night: #121214;
+  --night-rgb: 18 18 20;
+  --ink: #edebe5;
+  --ink-rgb: 237 235 229;
+  --on-ink: #0a0a0b;
+  --ink-hover: #ffffff;
+  --on-dark: #edebe5;
+  --moss: #2a2a2e;
+  --moss-rgb: 42 42 46;
+  --mint: #1c1c1f;
+  --mint-strong: #26262a;
+  --body: #c4c2bb;
+  --muted: #a4a4aa;
+  --sage: #8c8c93;
+  --fog: #b9b7b0;
+  --rule: #26262a;
+  --glow-mid: #2a2a2e;
+}
+[data-palette="ember"] {
+  --neon: #ff6b2c;
+  --neon-rgb: 255 107 44;
+  --neon-hover: #ff8a55;
+  --on-neon: #0a0a0b;
+  --leaf: #ff6b2c;
+  --leaf-rgb: 255 107 44;
+  --leaf-text: #ff8a55;
+  --glow-rgb: 120 58 28;
+}
+[data-palette="vapor"] {
+  --page: #0b0a12;
+  --card: #15131f;
+  --card-rgb: 21 19 31;
+  --paper: #110f1a;
+  --forest: #0b0a12;
+  --forest-rgb: 11 10 18;
+  --deep: #09080f;
+  --abyss: #05040a;
+  --night: #16122a;
+  --night-rgb: 22 18 42;
+  --on-ink: #0b0a12;
+  --moss: #2b2540;
+  --moss-rgb: 43 37 64;
+  --mint: #1d1a2b;
+  --mint-strong: #272338;
+  --rule: #27233a;
+  --neon: #ff5cc8;
+  --neon-rgb: 255 92 200;
+  --neon-hover: #ff85d6;
+  --on-neon: #0b0a12;
+  --leaf: #5ce1ff;
+  --leaf-rgb: 92 225 255;
+  --leaf-text: #7ce8ff;
+  --glow-rgb: 104 52 170;
+  --glow-mid: #2b2540;
+}
+
+/* Light editorial palette: the ember layout on warm paper, near-black type, one deep green accent.
+   The "dark" ground tokens are paper tones here, so every section sits on the same light ground. */
+[data-palette="fern"] {
+  color-scheme: light;
+  --page: #f4f3ee;
+  --card: #ffffff;
+  --card-rgb: 255 255 255;
+  --paper: #ebeae3;
+  --forest: #f4f3ee;
+  --forest-rgb: 244 243 238;
+  --deep: #ecebe4;
+  --abyss: #e8e7df;
+  --night: #efeee8;
+  --night-rgb: 239 238 232;
+  --ink: #141714;
+  --ink-rgb: 20 23 20;
+  --on-ink: #f4f3ee;
+  --ink-hover: #2c322c;
+  --on-dark: #141714;
+  --fg-rgb: 20 23 20;
+  --wash-a: .05;
+  --panel: linear-gradient(45deg, rgb(255 255 255 / .75), rgb(255 255 255 / .4));
+  --shadow-k: .4;
+  --art-1: #2f8f2b;
+  --art-2: #3fd11a;
+  --art-3: #c9ef0c;
+  --art-shadow-rgb: 40 110 30;
+  --glass: rgb(255 255 255 / .5);
+  --glass-rim: rgb(255 255 255 / .95);
+  --glass-edge: rgb(20 23 20 / .1);
+  --glass-shine: rgb(255 255 255 / .9);
+  --glass-glow: rgb(255 255 255 / .35);
+  --glass-under: rgb(255 255 255 / .55);
+  --glass-outline: rgb(20 23 20 / .07);
+  --moss: #dcdfd3;
+  --moss-rgb: 220 223 211;
+  --mint: #e4e7dc;
+  --mint-strong: #d7dccd;
+  --body: #3d423b;
+  --muted: #5c6159;
+  --sage: #5c6159;
+  --fog: #3d423b;
+  --rule: #dcdcd3;
+  --neon: #15803d;
+  --neon-rgb: 21 128 61;
+  --neon-hover: #116632;
+  --on-neon: #ffffff;
+  --leaf: #15803d;
+  --leaf-rgb: 21 128 61;
+  --leaf-text: #15803d;
+  --glow-rgb: 178 216 182;
+  --glow-mid: #dfe6d6;
+}
+
+:root {
+  --r-action: 28px;
+  --r-card: 8px;
+  --r-inner: 16px;
+  --r-shell: 24px;
+  --r-nav: 40px;
+  --r-capsule: 64px;
+
+  /* Pads away from the notch in landscape (viewport-fit=cover is set in the root layout). */
+  --gutter: max(40px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --section-y: 128px;
+  --ease-in-out: cubic-bezier(.77, 0, .175, 1);
+  --ease-drawer: cubic-bezier(.32, .72, 0, 1);
+  /* Width of the display face (Archivo's wdth axis): condensed caps without the poster look. */
+  --display-stretch: 62%;
+  /* Text scale for the landing page: label, small, body, lead, title. Display sizes are set per heading role. */
+  --fs-label: 13px;
+  --fs-small: 15px;
+  --fs-body: 17px;
+  --fs-lead: 20px;
+  --fs-title: 24px;
+  --focus: var(--ink);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+}
+
+body {
+  font-family: var(--f-sans), Arial, sans-serif;
+  color: var(--ink);
+  background: var(--page);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--neon); color: var(--on-neon); }
+strong { font-weight: 600; }
+.hp-on-dark { --focus: var(--neon); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 10px; }
+
+.hp-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hp-sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.hp-container { width: 100%; max-width: calc(1280px + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* ---------- Type ---------- */
+.hp-display {
+  font-family: var(--f-display), "Arial Narrow", sans-serif;
+  font-stretch: var(--display-stretch);
+  font-weight: 800;
+  font-size: clamp(3.25rem, 1.5rem + 5.4vw, 6.5rem);
+  line-height: .86;
+  letter-spacing: -.005em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.hp-heading-lg {
+  font-family: var(--f-display), "Arial Narrow", sans-serif;
+  font-stretch: var(--display-stretch);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 1.6rem + 2.6vw, 4rem);
+  line-height: .86;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.hp-heading {
+  font-weight: 500;
+  font-size: clamp(1.75rem, 1.3rem + 1.1vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -.0125em;
+  text-wrap: balance;
+}
+.hp-lead { font-size: 18px; font-weight: 500; line-height: 1.45; color: var(--body); text-wrap: pretty; }
+.hp-on-dark .hp-lead { color: var(--fog); }
+/* Small mono labels: an accent square, then uppercase text. Section labels add a number ("■ 01  Selected work"). */
+.hp-eyebrow, .hp-serif-label {
+  display: block;
+  font-family: var(--f-mono), ui-monospace, monospace;
+  font-size: var(--fs-label);
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.hp-eyebrow::before, .hp-serif-label::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px; vertical-align: 1px; background: var(--neon); }
+.hp-eyebrow__num { color: var(--ink); font-weight: 500; }
+.hp-em { font-style: normal; color: var(--neon); }
+.hp-hl { color: var(--neon); }
+
+/* ---------- Buttons ---------- */
+.hp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: var(--r-action);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease, transform 160ms var(--ease-out);
+}
+.hp-btn .hp-icon { width: 18px; height: 18px; transition: transform 200ms var(--ease-out); }
+.hp-btn:active { transform: scale(.97); }
+.hp-btn--primary { background: var(--neon); color: var(--on-neon); }
+.hp-btn--inverse { background: var(--ink); color: var(--on-ink); }
+.hp-btn--glass { --lg-tint: rgb(var(--card-rgb) / .28); color: var(--on-dark); transition: --lg-tint 200ms ease, transform 160ms var(--ease-out); }
+.hp-btn--outline { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--sage); }
+.hp-btn--header { height: 56px; padding: 16px 24px; transition: background-color 200ms ease, transform 160ms var(--ease-out), height 420ms var(--ease-drawer), padding 420ms var(--ease-drawer); }
+@media (hover: hover) and (pointer: fine) {
+  .hp-btn--primary:hover { background: var(--neon-hover); }
+  .hp-btn--inverse:hover { background: var(--ink-hover); }
+  .hp-btn--glass:hover { --lg-tint: rgb(var(--card-rgb) / .55); }
+  .hp-btn--outline:hover { background: var(--card); box-shadow: inset 0 0 0 1px var(--ink); }
+  .hp-btn:hover .hp-icon:last-child:not(:first-child) { transform: translateX(3px); }
+}
+.hp-actions { display: flex; flex-wrap: wrap; gap: 16px; }
+.hp-actions--center { justify-content: center; }
+
+/* ---------- Light field ----------
+   Light palettes only (fern): a fixed field of soft green light on a faint grid, behind the whole page. Section grounds
+   go see-through over it, so the glass surfaces always have colour and edges to bend. The glows drift slowly and slide
+   a little with the scroll position, so the header passes over changing light. Radial gradients only, no blur filter. */
+.hp-ambient { display: none; }
+[data-palette="fern"] .hp-ambient {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--page);
+}
+.hp-ambient::before,
+.hp-ambient::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+/* The grid: hairlines every 72px, strongest toward the edges so the reading column stays quiet. */
+.hp-ambient::before {
+  background-image:
+    linear-gradient(to right, rgb(var(--fg-rgb) / .06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--fg-rgb) / .06) 1px, transparent 1px);
+  background-size: 72px 72px;
+  background-position: calc(50% - 36px) 0;
+  mask-image: radial-gradient(120% 90% at 50% 40%, rgb(0 0 0 / .45), #000 80%);
+}
+/* Grain, so the gradients never band. */
+.hp-ambient::after { background-image: var(--grain); background-size: 220px; mix-blend-mode: soft-light; opacity: .22; }
+.hp-ambient__light { position: absolute; inset: -20vh -10vw -60vh; }
+.hp-ambient__light i {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--c), transparent);
+  will-change: transform;
+}
+.hp-ambient__light i:nth-child(1) { --c: rgb(92 168 124 / .7); width: 72vmax; top: -16vmax; right: -14vmax; animation: hp-amb-a 26s ease-in-out infinite alternate; }
+.hp-ambient__light i:nth-child(2) { --c: rgb(183 229 186 / .95); width: 64vmax; top: 6vh; left: -24vmax; animation: hp-amb-b 31s ease-in-out infinite alternate; }
+.hp-ambient__light i:nth-child(3) { --c: rgb(201 239 12 / .38); width: 44vmax; top: 62vh; right: 4vw; animation: hp-amb-c 23s ease-in-out infinite alternate; }
+.hp-ambient__light i:nth-child(4) { --c: rgb(40 135 96 / .42); width: 66vmax; top: 92vh; left: -6vw; animation: hp-amb-b 34s ease-in-out infinite alternate-reverse; }
+.hp-ambient__light i:nth-child(5) { --c: rgb(63 209 26 / .2); width: 40vmax; top: 30vh; left: 34vw; animation: hp-amb-a 29s ease-in-out infinite alternate-reverse; }
+@keyframes hp-amb-a { to { transform: translate3d(-9vmax, 6vmax, 0) scale(1.12); } }
+@keyframes hp-amb-b { to { transform: translate3d(10vmax, -5vmax, 0) scale(.92); } }
+@keyframes hp-amb-c { to { transform: translate3d(-12vmax, -8vmax, 0) scale(1.18); } }
+@supports (animation-timeline: scroll()) {
+  .hp-ambient__light { animation: hp-amb-scroll linear both; animation-timeline: scroll(root block); }
+  @keyframes hp-amb-scroll { to { transform: translate3d(0, -48vh, 0) rotate(8deg); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hp-ambient__light,
+  .hp-ambient__light i { animation: none !important; }
+}
+/* Section grounds become see-through over the field; paper bands keep a light wash so the rhythm stays. */
+[data-palette="fern"] :is(body, .hp, .hp-hero, .hp-section, .hp-chapter, .hp-footer, .resume-page, .resume-hero, .case-page, .case-hero) { background: transparent; }
+[data-palette="fern"] :is(.hp-section--paper, .hp-closing, .resume-closing) { background: transparent; }
+/* The field carries its own grain; the sections' grain overlays would stack on it and grey the light. */
+[data-palette="fern"] :is(.hp-hero, .hp-chapter--grain, .resume-hero, .case-hero)::before { display: none; }
+
+/* ---------- Liquid glass ----------
+   One material for every surface meant to be see-through: the compact header, the mobile menu, glass buttons,
+   the Approach tabs, the work cards' text sleeve, the Point of view tiles and the case-study / résumé contents bars.
+   Over the light field (fern) also the work card frames, the Point of view panel, the Collaboration capsules and
+   note cards, the outline button, the Toolkit & credentials panel, and the Experience boxes (extra frost).
+   Keep this list in sync with GLASS_SURFACES in components/LiquidGlass.tsx.
+   Tint on the padding box, a rim that catches light on the border box (bright at two corners, quiet between),
+   a shine along the top edge, a soft inner glow, and a blurred, saturated backdrop. In Chromium with a mouse,
+   LiquidGlass.tsx adds an edge refraction filter per surface through --lg-refract; everywhere else it is frosted glass.
+   Surfaces set --lg-tint (and optionally --lg-blur, --lg-lift) in their own rules. */
+@property --lg-tint { syntax: "<color>"; inherits: false; initial-value: transparent; }
+@property --lg-rim { syntax: "<color>"; inherits: false; initial-value: transparent; }
+@property --lg-edge { syntax: "<color>"; inherits: false; initial-value: transparent; }
+:where(.hp-nav, .hp-mobile-menu, .hp-btn--glass, .hp-tabs, .hp-work-card:not(.hp-work-card--more) .hp-work-card__body, .hp-glass__grid i, .resume-contents-inner, .case-contents-inner),
+/* Over the light field only: surfaces that are solid fills on the darker palettes. These selectors carry real
+   specificity, so the material wins over each surface's own background. */
+[data-palette="fern"] .hp-work-card:not(.hp-work-card--more),
+[data-palette="fern"] .hp-editorial,
+[data-palette="fern"] .hp-capsules__pill:not(.hp-capsules__pill--neon),
+[data-palette="fern"] .hp-capsules__sym:not(.hp-capsules__sym--ink),
+[data-palette="fern"] .hp-note-card,
+[data-palette="fern"] .hp-btn--outline,
+[data-palette="fern"] .hp-panel,
+[data-palette="fern"] .hp-timeline,
+[data-palette="fern"] .hp-role {
+  --lg-tint: rgb(var(--card-rgb) / .3);
+  --lg-rim: var(--glass-rim);
+  --lg-edge: var(--glass-edge);
+  --lg-shine: var(--glass-shine);
+  --lg-glow: var(--glass-glow);
+  --lg-blur: 3px;
+  --lg-lift: 0 10px 28px rgb(var(--art-shadow-rgb) / calc(.12 * var(--shadow-k)));
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--lg-tint), var(--lg-tint)) padding-box,
+    linear-gradient(135deg, var(--lg-rim) 0%, var(--lg-edge) 38%, var(--lg-edge) 62%, var(--lg-rim) 100%) border-box;
+  box-shadow:
+    inset 1.5px 1.5px 1px -1px var(--lg-shine),
+    inset -1px -1px 1px -.5px var(--glass-under),
+    inset 0 0 12px var(--lg-glow),
+    0 0 0 .5px var(--glass-outline),
+    var(--lg-lift);
+  /* The prefixed line first: in Chromium it is an alias, and the standard one (with the refraction) must win. */
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(180%) brightness(1.04);
+  backdrop-filter: var(--lg-refract,) blur(var(--lg-blur)) saturate(180%) brightness(1.04);
+}
+/* Per-surface tuning over the light field. Same selectors as above, so these win by order. */
+[data-palette="fern"] .hp-work-card:not(.hp-work-card--more) {
+  /* The frame: nearly clear, so the light runs behind the screen; the text sleeve inside stays frostier. */
+  --lg-tint: rgb(var(--card-rgb) / .16);
+  --lg-blur: 10px;
+  --lg-lift: 0 18px 40px rgb(var(--art-shadow-rgb) / calc(.14 * var(--shadow-k)));
+}
+[data-palette="fern"] .hp-work-card:not(.hp-work-card--more)::before { display: none; }
+/* The sleeve sits inside the glass frame, and nested glass can only see as far as its parent (blank there), so its
+   own blur turns muddy. It is a frosted white layer instead; the frame's blur already shows through it. */
+[data-palette="fern"] .hp-work-card:not(.hp-work-card--more) .hp-work-card__body {
+  --lg-tint: rgb(var(--card-rgb) / .62);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+/* The screen fades out where it tucks into the sleeve, so it doesn't ghost behind the label. */
+[data-palette="fern"] .hp-work-card:not(.hp-work-card--more) .hp-work-card__art { mask-image: linear-gradient(#000 calc(100% - 40px), transparent calc(100% - 12px)); }
+[data-palette="fern"] .hp-editorial {
+  --lg-tint: rgb(var(--card-rgb) / .22);
+  --lg-blur: 12px;
+  --lg-lift: 0 24px 56px rgb(var(--art-shadow-rgb) / calc(.12 * var(--shadow-k)));
+}
+[data-palette="fern"] :is(.hp-capsules__pill:not(.hp-capsules__pill--neon), .hp-capsules__sym:not(.hp-capsules__sym--ink)) {
+  --lg-tint: rgb(var(--card-rgb) / .32);
+  --lg-blur: 8px;
+  --lg-lift: 0 10px 30px rgb(var(--art-shadow-rgb) / calc(.12 * var(--shadow-k)));
+}
+[data-palette="fern"] .hp-note-card {
+  --lg-tint: rgb(var(--card-rgb) / .3);
+  --lg-blur: 12px;
+  --lg-lift: 0 14px 36px rgb(var(--art-shadow-rgb) / calc(.1 * var(--shadow-k)));
+}
+[data-palette="fern"] .hp-note-card__avatar { background: rgb(var(--card-rgb) / .55); box-shadow: inset 0 0 0 1px rgb(var(--card-rgb) / .8); }
+[data-palette="fern"] .hp-btn--outline { --lg-tint: rgb(var(--card-rgb) / .2); --lg-blur: 6px; transition: --lg-tint 200ms ease, transform 160ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  [data-palette="fern"] .hp-btn--outline:hover { --lg-tint: rgb(var(--card-rgb) / .55); }
+}
+/* Toolkit & credentials: the same clear panel as Point of view. Its chips sit on that glass, where their own blur
+   would turn muddy, so they are a frosted white layer with a bright rim. */
+[data-palette="fern"] .hp-panel {
+  --lg-tint: rgb(var(--card-rgb) / .22);
+  --lg-blur: 12px;
+  --lg-lift: 0 24px 56px rgb(var(--art-shadow-rgb) / calc(.12 * var(--shadow-k)));
+}
+[data-palette="fern"] .hp-panel .hp-chips li:not(.hp-chips--quiet li) {
+  border-color: rgb(var(--card-rgb) / .9);
+  background: rgb(var(--card-rgb) / .5);
+  box-shadow: 0 2px 8px rgb(var(--art-shadow-rgb) / calc(.08 * var(--shadow-k)));
+}
+/* Experience (a trial): extra frost. A heavier blur and a whiter tint, so the boxes read as frosted panes the light
+   glows through rather than clear glass. */
+[data-palette="fern"] :is(.hp-timeline, .hp-role) {
+  --lg-tint: rgb(var(--card-rgb) / .42);
+  --lg-blur: 28px;
+  --lg-glow: rgb(var(--card-rgb) / .3);
+  --lg-lift: 0 18px 44px rgb(var(--art-shadow-rgb) / calc(.1 * var(--shadow-k)));
+}
+/* Reduce transparency: solid surfaces, no blur or refraction. */
+@media (prefers-reduced-transparency: reduce) {
+  :where(.hp-header[data-scrolled="true"] .hp-nav, .hp-mobile-menu, .hp-btn--glass, .hp-tabs, .hp-work-card:not(.hp-work-card--more) .hp-work-card__body, .resume-contents-inner, .case-contents-inner,
+    [data-palette="fern"] :is(.hp-work-card, .hp-editorial, .hp-capsules__pill, .hp-capsules__sym, .hp-note-card, .hp-btn--outline, .hp-panel, .hp-timeline, .hp-role)) {
+    --lg-tint: var(--card) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* ---------- Header capsule ---------- */
+.hp-header {
+  --focus: var(--neon);
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  padding: max(16px, env(safe-area-inset-top, 0px)) var(--gutter) 0;
+  pointer-events: none;
+}
+/* Sticky header: full width at the top of the page; once scrolled it tightens into a compact centred capsule
+   (brand mark, section links, one action). Width and height change once per threshold crossing, never per frame. */
+.hp-header__inner {
+  position: relative;
+  max-width: 1280px;
+  margin-inline: auto;
+  pointer-events: auto;
+  transition: max-width 520ms var(--ease-drawer);
+}
+.hp-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 80px;
+  padding: 12px 12px 12px 32px;
+  border-radius: var(--r-nav);
+  color: var(--on-dark);
+  /* Clear at the top of the page; the glass fades in when the capsule compacts (the colours are registered, so they animate). */
+  --lg-tint: transparent;
+  --lg-rim: transparent;
+  --lg-edge: transparent;
+  --lg-shine: transparent;
+  --lg-glow: transparent;
+  --lg-lift: 0 0 0 transparent;
+  backdrop-filter: none;
+  transition: --lg-tint 300ms ease, --lg-rim 300ms ease, --lg-edge 300ms ease, box-shadow 300ms ease, height 420ms var(--ease-drawer), padding 420ms var(--ease-drawer);
+}
+/* Reading progress along the bottom of the capsule, driven by the scroll position itself (no JS). */
+@supports (animation-timeline: scroll()) {
+  .hp-nav { position: relative; }
+  .hp-nav::after {
+    content: "";
+    position: absolute;
+    inset: auto 40px 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--neon);
+    transform: scaleX(0);
+    transform-origin: left;
+    opacity: 0;
+    transition: opacity 300ms ease;
+    animation: hp-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+  .hp-header[data-scrolled="true"] .hp-nav::after { opacity: .85; }
+  /* It tracks the reader's own scroll rather than moving by itself, so it stays under reduced motion. */
+  @media (prefers-reduced-motion: reduce) {
+    .hp-nav::after { animation: hp-progress linear both !important; animation-timeline: scroll(root block) !important; }
+  }
+}
+@keyframes hp-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* Over the light field the full-width bar needs its own edge: a soft frost (heavier blur, thin white, a rim),
+   quieter than the compact capsule's clear glass, so the bar reads as a surface without hiding the light. */
+[data-palette="fern"] .hp-header:not([data-scrolled="true"]) .hp-nav {
+  --lg-tint: rgb(var(--card-rgb) / .2);
+  --lg-rim: var(--glass-rim);
+  --lg-edge: var(--glass-edge);
+  --lg-shine: var(--glass-shine);
+  --lg-glow: rgb(var(--card-rgb) / .14);
+  --lg-blur: 14px;
+  --lg-lift: 0 8px 24px rgb(var(--art-shadow-rgb) / calc(.07 * var(--shadow-k)));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(150%);
+  backdrop-filter: blur(var(--lg-blur)) saturate(150%);
+}
+@media (prefers-reduced-transparency: reduce) {
+  [data-palette="fern"] .hp-header:not([data-scrolled="true"]) .hp-nav { --lg-tint: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+.hp-header[data-scrolled="true"] .hp-nav {
+  height: 60px;
+  padding: 8px 8px 8px 20px;
+  /* Mostly clear: a thin tint for legibility, and the light underneath does the rest. */
+  --lg-tint: rgb(var(--card-rgb) / .08);
+  --lg-rim: var(--glass-rim);
+  --lg-edge: var(--glass-edge);
+  --lg-shine: var(--glass-shine);
+  --lg-glow: rgb(var(--card-rgb) / .06);
+  --lg-blur: 6px;
+  --lg-lift: 0 12px 32px rgb(0 0 0 / calc(.3 * var(--shadow-k)));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(180%) brightness(1.04);
+  backdrop-filter: var(--lg-refract,) blur(var(--lg-blur)) saturate(180%) brightness(1.04);
+}
+.hp-header[data-scrolled="true"] .hp-btn--header { height: 44px; padding: 10px 18px; }
+.hp-header[data-scrolled="true"] .hp-nav__toggle { width: 44px; height: 44px; }
+@media (min-width: 992px) {
+  .hp-header[data-scrolled="true"] .hp-header__inner { max-width: 760px; }
+  .hp-header[data-scrolled="true"] .hp-brand { gap: 0; }
+  .hp-header[data-scrolled="true"] .hp-brand__name { max-width: 0; opacity: 0; }
+  .hp-header[data-scrolled="true"] .hp-nav__links { gap: 24px; }
+  .hp-header[data-scrolled="true"] .hp-nav__resume { display: none; }
+}
+.hp-brand { display: inline-flex; align-items: center; gap: 12px; color: var(--on-dark); text-decoration: none; transition: gap 420ms var(--ease-drawer); }
+/* The looped-A mark, in the accent. Width sets its size; the viewBox keeps the proportions. */
+.hp-brand__mark { flex: none; display: block; width: 34px; height: auto; color: var(--neon); }
+.hp-brand__name {
+  font-family: var(--f-display), "Arial Narrow", sans-serif;
+  font-stretch: var(--display-stretch);
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+/* Only the header's name collapses (into the compact capsule); the footer's is larger and never clipped. */
+.hp-header .hp-brand__name {
+  max-width: 220px;
+  overflow: hidden;
+  transition: max-width 420ms var(--ease-drawer), opacity 240ms ease;
+}
+.hp-nav__links { display: flex; align-items: center; gap: 32px; transition: gap 420ms var(--ease-drawer); }
+.hp-nav__links a {
+  position: relative;
+  padding-block: 6px;
+  font-weight: 500;
+  color: rgb(var(--fg-rgb) / .86);
+  transition: color 200ms ease;
+}
+.hp-nav__links a[aria-current] { color: var(--neon); }
+@media (hover: hover) and (pointer: fine) { .hp-nav__links a:hover { color: var(--neon); } }
+/* One marker that slides to the section in view (positioned by SiteHeader). */
+.hp-nav__links { position: relative; }
+.hp-nav__marker {
+  position: absolute;
+  left: -2.5px;
+  bottom: -6px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--neon);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 320ms var(--ease-in-out), opacity 200ms ease;
+}
+.hp-nav__actions { display: flex; align-items: center; gap: 8px; }
+.hp-nav__resume {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: var(--r-action);
+  font-weight: 500;
+  color: var(--on-dark);
+  transition: background-color 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) { .hp-nav__resume:hover { background: rgb(var(--fg-rgb) / .12); } }
+.hp-nav__toggle {
+  display: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(var(--fg-rgb) / .12);
+  color: var(--on-dark);
+  transition: background-color 200ms ease, transform 160ms var(--ease-out), width 420ms var(--ease-drawer), height 420ms var(--ease-drawer);
+}
+.hp-nav__toggle:active { transform: scale(.95); }
+.hp-nav__toggle .hp-icon { width: 22px; height: 22px; }
+.hp-mobile-menu {
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: var(--r-shell);
+  --lg-tint: rgb(var(--card-rgb) / .62);
+  --lg-blur: 16px;
+  --lg-lift: 0 24px 60px rgb(0 0 0 / calc(.4 * var(--shadow-k)));
+  color: var(--on-dark);
+  /* Grows from the menu button and shrinks back into it; transitions (not keyframes) so a quick
+     double tap reverses smoothly. display is transitioned discretely so the close can play. */
+  transform-origin: top right;
+  transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), display 200ms allow-discrete;
+}
+@starting-style { .hp-mobile-menu { opacity: 0; transform: translateY(-6px) scale(.97); } }
+.hp-mobile-menu[hidden] { display: none; opacity: 0; transform: translateY(-6px) scale(.97); }
+.hp-mobile-menu a:not(.hp-btn) {
+  display: block;
+  padding: 14px 20px;
+  border-radius: 14px;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.hp-mobile-menu a:not(.hp-btn):is(:active, :focus-visible) { background: rgb(var(--fg-rgb) / .06); color: var(--neon); }
+@media (hover: hover) and (pointer: fine) { .hp-mobile-menu a:not(.hp-btn):hover { background: rgb(var(--fg-rgb) / .06); color: var(--neon); } }
+.hp-mobile-menu__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 16px 12px 12px;
+  border-top: 1px solid rgb(var(--fg-rgb) / .08);
+}
+
+/* ---------- Footer ---------- */
+.hp-footer { padding: 96px 0 64px; background: var(--forest); color: var(--on-dark); }
+.hp-footer__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; padding-bottom: 64px; }
+.hp-brand--footer { gap: 16px; }
+.hp-brand--footer .hp-brand__name { font-size: clamp(36px, 4vw, 56px); }
+.hp-brand--footer .hp-brand__mark { width: 56px; }
+.hp-footer__strip {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 72px;
+  padding: 12px 12px 12px 16px;
+  border: 1px solid rgb(var(--fg-rgb) / .06);
+  border-radius: var(--r-nav);
+  background: rgb(var(--fg-rgb) / .04);
+}
+.hp-footer__strip p { font-weight: 500; color: var(--sage); }
+.hp-footer__strip-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgb(var(--neon-rgb) / .12);
+  color: var(--neon);
+}
+.hp-footer__strip-icon .hp-icon { width: 18px; height: 18px; }
+.hp-footer__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding-block: 56px;
+  border-top: 1px solid rgb(var(--fg-rgb) / .1);
+}
+.hp-footer__label {
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: .143em;
+  text-transform: uppercase;
+  color: var(--neon);
+}
+.hp-footer__col ul { display: flex; flex-direction: column; gap: 16px; }
+.hp-footer__col a { color: var(--on-dark); overflow-wrap: anywhere; transition: color 200ms ease; }
+@media (hover: hover) and (pointer: fine) { .hp-footer__col a:hover { color: var(--neon); text-decoration: underline; text-underline-offset: 4px; } }
+.hp-footer__plain li { color: rgb(var(--fg-rgb) / .88); }
+.hp-footer__plain span { display: block; margin-top: 2px; font-size: 14px; color: rgb(var(--fg-rgb) / .55); }
+.hp-footer__proof {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  padding-block: 40px;
+  border-top: 1px solid rgb(var(--fg-rgb) / .1);
+}
+.hp-footer__proof-label { font-size: 14px; color: rgb(var(--fg-rgb) / .55); }
+.hp-badges { display: flex; flex-wrap: wrap; gap: 12px; }
+.hp-badges li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px 7px 7px;
+  border: 1px solid rgb(var(--fg-rgb) / .14);
+  border-radius: var(--r-action);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: rgb(var(--fg-rgb) / .88);
+}
+.hp-badges span {
+  padding: 6px 9px;
+  border-radius: 20px;
+  background: rgb(var(--neon-rgb) / .12);
+  color: var(--neon);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .08em;
+}
+.hp-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 48px;
+  border-top: 1px solid rgb(var(--fg-rgb) / .12);
+  font-size: 15px;
+  color: rgb(var(--fg-rgb) / .55);
+}
+.hp-footer__loc, .hp-footer__top-link { display: inline-flex; align-items: center; gap: 6px; }
+.hp-footer__loc .hp-icon, .hp-footer__top-link .hp-icon { width: 16px; height: 16px; }
+.hp-footer__top-link { color: rgb(var(--fg-rgb) / .75); transition: color 200ms ease; }
+@media (hover: hover) and (pointer: fine) { .hp-footer__top-link:hover { color: var(--neon); } }
+
+
+/* ---------- Page transitions ----------
+   TransitionLink (RouteTransition.tsx) tags each navigation "nav-forward" (into a case study or the
+   résumé) or "nav-back" (to the home page). Forward slides the page left, back slides it right; the old
+   page leaves quickly and the new one arrives a beat later. The header is anchored and never moves. */
+::view-transition { pointer-events: none; }
+/* The header never moves; its old and new states crossfade in place (the two pages' headers can differ:
+   solid while scrolled, clear over a dark hero). */
+/* The header holds still across page transitions. It is named only while a transition runs: a view-transition-name
+   makes it a backdrop root, which would hide the page from the capsule's liquid glass the rest of the time. */
+:root:active-view-transition .hp-header { view-transition-name: site-header; }
+::view-transition-group(site-header) { animation: none; z-index: 100; }
+::view-transition-old(site-header), ::view-transition-new(site-header) { animation-duration: 200ms; animation-timing-function: ease; }
+:root:active-view-transition-type(nav-forward, nav-back)::view-transition-old(root) {
+  animation: 150ms var(--ease-out) both vt-fade reverse, 380ms var(--ease-in-out) both vt-slide reverse;
+}
+:root:active-view-transition-type(nav-forward, nav-back)::view-transition-new(root) {
+  animation: 220ms var(--ease-out) 150ms both vt-fade, 380ms var(--ease-in-out) both vt-slide;
+}
+:root:active-view-transition-type(nav-forward)::view-transition-old(root) { --vt-x: -56px; }
+:root:active-view-transition-type(nav-forward)::view-transition-new(root) { --vt-x: 56px; }
+:root:active-view-transition-type(nav-back)::view-transition-old(root) { --vt-x: 56px; }
+:root:active-view-transition-type(nav-back)::view-transition-new(root) { --vt-x: -56px; }
+@keyframes vt-fade { from { opacity: 0; filter: blur(2px); } to { opacity: 1; filter: none; } }
+@keyframes vt-slide { from { translate: var(--vt-x) 0; } to { translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  /* Keep the crossfade, drop the sideways movement. */
+  :root:active-view-transition-type(nav-forward, nav-back)::view-transition-old(root) { animation: 150ms ease both vt-fade reverse; }
+  :root:active-view-transition-type(nav-forward, nav-back)::view-transition-new(root) { animation: 200ms ease 100ms both vt-fade; }
+}
+
+@keyframes hp-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes hp-stage-in {
+  from { opacity: 0; transform: translateY(90px) rotate(-1deg); }
+  to { opacity: 1; transform: rotate(-5deg); }
+}
+@keyframes hp-panel-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes hp-drift-a { 0%, 100% { transform: translate(0, 0); } 35% { transform: translate(6em, -3em); } 70% { transform: translate(-3em, 1.5em); } }
+@keyframes hp-drift-b { 0%, 100% { transform: translate(0, 0); } 40% { transform: translate(3em, -6em); } 75% { transform: translate(-1.5em, -2em); } }
+@keyframes hp-drift-c { 0%, 100% { transform: translate(0, 0); } 45% { transform: translate(-5em, -2em); } 80% { transform: translate(1em, 1.5em); } }
+@keyframes hp-pulse { 0% { box-shadow: 0 0 0 0 rgb(var(--ink-rgb) / .45); } 100% { box-shadow: 0 0 0 10px rgb(var(--ink-rgb) / 0); } }
+
+@media (max-width: 1280px) {
+  .hp-nav__links { gap: 24px; }
+}
+@media (max-width: 1100px) {
+  .hp-nav__resume { display: none; }
+}
+@media (max-width: 991px) {
+  .hp-nav { padding-left: 24px; }
+  .hp-nav__links { display: none; }
+  .hp-nav__toggle { display: grid; }
+  .hp-footer__grid { grid-template-columns: 1fr 1fr; gap: 40px 24px; }
+}
+@media (max-width: 767px) {
+  :root { --gutter: max(20px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); }
+  .hp-header { padding-top: 12px; }
+  .hp-nav { height: 68px; padding: 8px 8px 8px 20px; }
+  .hp-btn--header { height: 52px; padding: 14px 20px; }
+  .hp-nav__toggle { width: 52px; height: 52px; }
+  .hp-brand__name { font-size: 24px; }
+  .hp-footer { padding: 72px 0 48px; }
+  .hp-footer__top { padding-bottom: 48px; }
+  .hp-footer__strip { flex-wrap: wrap; padding: 20px; border-radius: var(--r-shell); }
+  .hp-footer__strip p { flex: 1 1 200px; }
+  .hp-footer__grid { padding-block: 40px; }
+  .hp-footer__legal { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 479px) {
+  .hp-btn--header { display: none; }
+  .hp-footer__grid { grid-template-columns: 1fr; }
+}
