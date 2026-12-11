@@ -4,6 +4,19 @@ A product-designer portfolio built with Next.js, GSAP and Lenis. It has a pinned
 
 ![Template home page](.github/preview.jpg)
 
+> **Want to make it yours without touching code?** The **Studio edition** adds a visual editor that runs on your own computer. Use it to change colours, fonts, sections, images and every word, with a live preview. [See the live demo](https://YOUR-DEMO-LINK) · [Get the Studio edition](https://YOUR-STORE-LINK)
+
+| | Free edition (this repository) | Studio edition |
+| --- | --- | --- |
+| Home page, résumé page and case-study page | ✓ | ✓ |
+| Change text and projects | In code files (`src/data/`) | Visual editor, or simple text files |
+| Colours and fonts | Edit CSS | Pick any colour, upload any font, with a live preview |
+| Reorder or hide sections | Edit code | Click |
+| Image library with uploads | | ✓ |
+| Double-click launchers for Mac and Windows | | ✓ |
+| Step-by-step guide for non-coders | | ✓ |
+| Licence | MIT | One person's portfolio |
+
 ## What's inside
 
 - **Home page.** It has these sections:
