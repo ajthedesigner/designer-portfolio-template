@@ -4,7 +4,7 @@ A product-designer portfolio built with Next.js, GSAP and Lenis. It has a pinned
 
 ![Template home page](.github/preview.jpg)
 
-> **Want to make it yours without touching code?** The **Studio edition** adds a visual editor that runs on your own computer. Use it to change colours, fonts, sections, images and every word, with a live preview. [See the live demo](https://YOUR-DEMO-LINK) · [Get the Studio edition](https://YOUR-STORE-LINK)
+> **Want to make it yours without touching code?** The **Studio edition** adds a visual editor that runs on your own computer. Use it to change colours, fonts, sections, images and every word, with a live preview. [See the live demo](https://ajthedesigner-portfolio-studio.netlify.app) · Get the Studio edition: [India (₹)](https://topmate.io/ajay_surya12/2453955) · [International ($)](https://ajaysur.gumroad.com/l/portfolio-studio)
 
 | | Free edition (this repository) | Studio edition |
 | --- | --- | --- |
